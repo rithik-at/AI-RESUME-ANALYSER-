@@ -1,0 +1,338 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+<div class="builder-container container py-5">
+    <div class="builder-header mb-4">
+        <h1 class="builder-title">Resume Builder</h1>
+        <p class="builder-subtitle">Create a professional resume with our AI-powered tools</p>
+    </div>
+    
+    <div class="builder-content grid">
+        <!-- Left side: Form controls -->
+        <div class="builder-form" style="grid-column: span 12 span 5@md">
+            <div class="form-nav mb-4">
+                <button class="form-nav-item active" data-section="personal">
+                    <i class="fas fa-user"></i>
+                    <span>Personal</span>
+                </button>
+                <button class="form-nav-item" data-section="experience">
+                    <i class="fas fa-briefcase"></i>
+                    <span>Experience</span>
+                </button>
+                <button class="form-nav-item" data-section="education">
+                    <i class="fas fa-graduation-cap"></i>
+                    <span>Education</span>
+                </button>
+                <button class="form-nav-item" data-section="skills">
+                    <i class="fas fa-code"></i>
+                    <span>Skills</span>
+                </button>
+                <button class="form-nav-item" data-section="projects">
+                    <i class="fas fa-project-diagram"></i>
+                    <span>Projects</span>
+                </button>
+            </div>
+            
+            <!-- Form sections -->
+            <div class="form-sections">
+                <!-- Personal Information Section -->
+                <div class="form-section active" id="personal-section">
+                    <h2 class="section-title">Personal Information</h2>
+                    
+                    <div class="form-group mb-3">
+                        <label for="fullName">Full Name</label>
+                        <input type="text" id="fullName" class="form-control" placeholder="John Doe">
+                    </div>
+                    
+                    <div class="form-group mb-3">
+                        <label for="jobTitle">Professional Title</label>
+                        <input type="text" id="jobTitle" class="form-control" placeholder="Software Developer">
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group mb-3">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" class="form-control" placeholder="john@example.com">
+                        </div>
+                        
+                        <div class="form-group mb-3">
+                            <label for="phone">Phone</label>
+                            <input type="tel" id="phone" class="form-control" placeholder="(123) 456-7890">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group mb-3">
+                        <label for="location">Location</label>
+                        <input type="text" id="location" class="form-control" placeholder="New York, NY">
+                    </div>
+                    
+                    <div class="form-group mb-3">
+                        <label for="summary">Professional Summary</label>
+                        <textarea id="summary" class="form-control" rows="4" placeholder="Brief overview of your professional background and key strengths"></textarea>
+                        <button class="ai-suggest-btn mt-2">
+                            <i class="fas fa-magic"></i>
+                            <span>AI Suggestion</span>
+                        </button>
+                    </div>
+                    
+                    <div class="form-group mb-3">
+                        <label>Links</label>
+                        <div class="link-inputs">
+                            <div class="link-input d-flex mb-2">
+                                <select class="form-select link-type">
+                                    <option value="linkedin">LinkedIn</option>
+                                    <option value="github">GitHub</option>
+                                    <option value="portfolio">Portfolio</option>
+                                    <option value="other">Other</option>
+                                </select>
+                                <input type="url" class="form-control link-url" placeholder="https://...">
+                                <button class="link-remove-btn">
+                                    <i class="fas fa-times"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <button class="link-add-btn mt-2">
+                            <i class="fas fa-plus"></i>
+                            <span>Add Link</span>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Other form sections would be defined similarly -->
+                <div class="form-section" id="experience-section">
+                    <h2 class="section-title">Work Experience</h2>
+                    <!-- Experience form fields -->
+                </div>
+                
+                <div class="form-section" id="education-section">
+                    <h2 class="section-title">Education</h2>
+                    <!-- Education form fields -->
+                </div>
+                
+                <div class="form-section" id="skills-section">
+                    <h2 class="section-title">Skills</h2>
+                    <!-- Skills form fields -->
+                </div>
+                
+                <div class="form-section" id="projects-section">
+                    <h2 class="section-title">Projects</h2>
+                    <!-- Projects form fields -->
+                </div>
+            </div>
+            
+            <div class="form-actions mt-4">
+                <button class="btn btn-secondary" id="prev-section-btn" disabled>
+                    <i class="fas fa-arrow-left"></i>
+                    <span>Previous</span>
+                </button>
+                <button class="btn btn-primary" id="next-section-btn">
+                    <span>Next</span>
+                    <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Right side: Live preview -->
+        <div class="builder-preview" style="grid-column: span 12 span 7@md">
+            <div class="preview-header d-flex justify-content-between align-items-center mb-3">
+                <h3 class="preview-title">Live Preview</h3>
+                <div class="preview-controls">
+                    <button class="btn btn-sm btn-outline template-btn active" data-template="modern">
+                        <i class="fas fa-laptop-code"></i>
+                        <span>Modern</span>
+                    </button>
+                    <button class="btn btn-sm btn-outline template-btn" data-template="traditional">
+                        <i class="fas fa-briefcase"></i>
+                        <span>Traditional</span>
+                    </button>
+                    <button class="btn btn-sm btn-outline template-btn" data-template="creative">
+                        <i class="fas fa-paint-brush"></i>
+                        <span>Creative</span>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="preview-container">
+                <div class="resume-preview" id="resume-preview">
+                    <!-- Live preview content will be rendered here -->
+                    <div class="resume-preview-placeholder">
+                        <div class="resume-header">
+                            <h1 class="resume-name">John Doe</h1>
+                            <p class="resume-title">Software Developer</p>
+                            <div class="resume-contact">
+                                <span><i class="fas fa-envelope"></i> john@example.com</span>
+                                <span><i class="fas fa-phone"></i> (123) 456-7890</span>
+                                <span><i class="fas fa-map-marker-alt"></i> New York, NY</span>
+                            </div>
+                        </div>
+                        
+                        <div class="resume-section">
+                            <h2 class="resume-section-title">Summary</h2>
+                            <p class="resume-summary">Experienced software developer with a passion for creating efficient, scalable applications. Skilled in JavaScript, React, and Node.js with a focus on user experience and performance optimization.</p>
+                        </div>
+                        
+                        <div class="resume-section">
+                            <h2 class="resume-section-title">Experience</h2>
+                            <div class="resume-item">
+                                <div class="resume-item-header">
+                                    <h3 class="resume-item-title">Senior Developer</h3>
+                                    <p class="resume-item-subtitle">Tech Solutions Inc.</p>
+                                    <p class="resume-item-period">2020 - Present</p>
+                                </div>
+                                <ul class="resume-item-details">
+                                    <li>Led development of enterprise applications</li>
+                                    <li>Implemented CI/CD pipelines reducing deployment time by 40%</li>
+                                    <li>Mentored junior developers and conducted code reviews</li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <!-- More resume sections would appear here -->
+                    </div>
+                </div>
+            </div>
+            
+            <div class="preview-actions mt-3">
+                <button class="btn btn-primary">
+                    <i class="fas fa-download"></i>
+                    <span>Download PDF</span>
+                </button>
+                <button class="btn btn-secondary">
+                    <i class="fas fa-share-alt"></i>
+                    <span>Share</span>
+                </button>
+                <button class="btn btn-outline">
+                    <i class="fas fa-save"></i>
+                    <span>Save</span>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Form navigation
+        const formNavItems = document.querySelectorAll('.form-nav-item');
+        const formSections = document.querySelectorAll('.form-section');
+        const prevBtn = document.getElementById('prev-section-btn');
+        const nextBtn = document.getElementById('next-section-btn');
+        
+        let currentSectionIndex = 0;
+        
+        // Initialize form navigation
+        formNavItems.forEach((item, index) => {
+            item.addEventListener('click', () => {
+                setActiveSection(index);
+            });
+        });
+        
+        // Previous button click
+        prevBtn.addEventListener('click', () => {
+            if (currentSectionIndex > 0) {
+                setActiveSection(currentSectionIndex - 1);
+            }
+        });
+        
+        // Next button click
+        nextBtn.addEventListener('click', () => {
+            if (currentSectionIndex < formSections.length - 1) {
+                setActiveSection(currentSectionIndex + 1);
+            }
+        });
+        
+        function setActiveSection(index) {
+            // Update active class on nav items
+            formNavItems.forEach((item, i) => {
+                if (i === index) {
+                    item.classList.add('active');
+                } else {
+                    item.classList.remove('active');
+                }
+            });
+            
+            // Update active class on form sections
+            formSections.forEach((section, i) => {
+                if (i === index) {
+                    section.classList.add('active');
+                } else {
+                    section.classList.remove('active');
+                }
+            });
+            
+            // Update current index and button states
+            currentSectionIndex = index;
+            prevBtn.disabled = currentSectionIndex === 0;
+            nextBtn.disabled = currentSectionIndex === formSections.length - 1;
+        }
+        
+        // Live preview updates
+        const formInputs = document.querySelectorAll('input, textarea, select');
+        formInputs.forEach(input => {
+            input.addEventListener('input', updatePreview);
+        });
+        
+        function updatePreview() {
+            // This would be expanded to update all parts of the resume preview
+            // based on form input values
+            const nameInput = document.getElementById('fullName');
+            const titleInput = document.getElementById('jobTitle');
+            const emailInput = document.getElementById('email');
+            const phoneInput = document.getElementById('phone');
+            const locationInput = document.getElementById('location');
+            const summaryInput = document.getElementById('summary');
+            
+            const resumeName = document.querySelector('.resume-name');
+            const resumeTitle = document.querySelector('.resume-title');
+            const resumeContact = document.querySelector('.resume-contact');
+            const resumeSummary = document.querySelector('.resume-summary');
+            
+            if (nameInput.value) resumeName.textContent = nameInput.value;
+            if (titleInput.value) resumeTitle.textContent = titleInput.value;
+            if (summaryInput.value) resumeSummary.textContent = summaryInput.value;
+            
+            // Update contact info
+            if (emailInput.value || phoneInput.value || locationInput.value) {
+                resumeContact.innerHTML = '';
+                
+                if (emailInput.value) {
+                    resumeContact.innerHTML += `<span><i class="fas fa-envelope"></i> ${emailInput.value}</span>`;
+                }
+                
+                if (phoneInput.value) {
+                    resumeContact.innerHTML += `<span><i class="fas fa-phone"></i> ${phoneInput.value}</span>`;
+                }
+                
+                if (locationInput.value) {
+                    resumeContact.innerHTML += `<span><i class="fas fa-map-marker-alt"></i> ${locationInput.value}</span>`;
+                }
+            }
+        }
+        
+        // Template switching
+        const templateBtns = document.querySelectorAll('.template-btn');
+        const previewContainer = document.getElementById('resume-preview');
+        
+        templateBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Remove active class from all buttons
+                templateBtns.forEach(b => b.classList.remove('active'));
+                
+                // Add active class to clicked button
+                btn.classList.add('active');
+                
+                // Get template name
+                const template = btn.getAttribute('data-template');
+                
+                // Remove all template classes
+                previewContainer.classList.remove('template-modern', 'template-traditional', 'template-creative');
+                
+                // Add selected template class
+                previewContainer.classList.add(`template-${template}`);
+            });
+        });
+    });
+</script>
+{% endblock %}

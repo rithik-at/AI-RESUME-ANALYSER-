@@ -1,0 +1,308 @@
+body {
+    background-color: #f8f9fa;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.card {
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+.card-header {
+    padding: 1.5rem;
+}
+
+.score-circle {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+    border: 10px solid;
+    border-color: #28a745;
+}
+
+.text-success .score-circle {
+    border-color: #28a745;
+}
+
+.text-warning .score-circle {
+    border-color: #ffc107;
+}
+
+.text-danger .score-circle {
+    border-color: #dc3545;
+}
+
+/* Job compatibility styling */
+.compatibility-container {
+    margin-top: 20px;
+    padding: 15px;
+    border-radius: 10px;
+    background-color: #f0f8ff;
+}
+
+.compatibility-score {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+    border: 8px solid;
+    font-weight: bold;
+    font-size: 1.5rem;
+}
+
+.match-item {
+    padding: 10px;
+    margin-bottom: 8px;
+    border-radius: 5px;
+    background-color: #f8f9fa;
+}
+
+.match-item.matched {
+    border-left: 4px solid #28a745;
+}
+
+.match-item.missing {
+    border-left: 4px solid #dc3545;
+}
+
+.keyword-tag {
+    display: inline-block;
+    padding: 3px 8px;
+    margin: 2px;
+    border-radius: 12px;
+    font-size: 0.8rem;
+}
+
+.keyword-tag.matched {
+    background-color: rgba(40, 167, 69, 0.2);
+    color: #155724;
+}
+
+.keyword-tag.missing {
+    background-color: rgba(220, 53, 69, 0.2);
+    color: #721c24;
+}
+
+.resume-text {
+    white-space: pre-wrap;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 0.9rem;
+    background-color: #f8f9fa;
+    padding: 15px;
+    border-radius: 5px;
+    max-height: 500px;
+    overflow-y: auto;
+}
+
+.skills-container {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.badge {
+    font-size: 0.9rem;
+}
+
+
+.bg-purple {
+    background-color: #6f42c1;
+}
+
+body {
+    background-color: #1a1b2e;
+    background-image: linear-gradient(rgba(26, 27, 46, 0.9), rgba(26, 27, 46, 0.9)), 
+                      url('../images/grid-pattern.svg');
+    background-attachment: fixed;
+    color: #333;
+}
+
+.card {
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* Base styling */
+body {
+    background-color: #ffffff;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #333;
+}
+
+/* Header styling */
+.bg-purple {
+    background-color: #0d6efd; /* Bootstrap primary blue */
+}
+
+/* Card styling */
+.card {
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    border: none;
+    margin-bottom: 20px;
+}
+
+.card-header {
+    padding: 1.5rem;
+    background-color: #0d6efd;
+    color: white;
+}
+
+/* Score circles */
+.score-circle {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+    border: 10px solid;
+    border-color: #28a745;
+}
+
+.text-success .score-circle {
+    border-color: #28a745;
+}
+
+.text-warning .score-circle {
+    border-color: #ffc107;
+}
+
+.text-danger .score-circle {
+    border-color: #dc3545;
+}
+
+/* Button styling */
+.btn {
+    border-radius: 8px;
+    padding: 0.5rem 1.25rem;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+
+.btn i {
+    margin-right: 0.5rem;
+}
+
+.btn-primary {
+    background-color: #0d6efd;
+    border-color: #0d6efd;
+}
+
+.btn-primary:hover {
+    background-color: #0b5ed7;
+    border-color: #0a58ca;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Enhanced Feature styling */
+.feature-item {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 1.5rem;
+    padding: 1rem;
+    border-radius: 10px;
+    transition: all 0.3s ease;
+    background-color: #f8f9fa;
+    cursor: pointer;
+    border: 2px solid transparent;
+}
+
+.feature-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    background-color: white;
+    border-color: #e9ecef;
+}
+
+.feature-item.active {
+    border-color: #0d6efd;
+    background-color: rgba(13, 110, 253, 0.05);
+}
+
+.feature-icon {
+    font-size: 2.5rem;
+    color: #0d6efd;
+    margin-right: 1rem;
+    min-width: 50px;
+    text-align: center;
+}
+
+.feature-content h4 {
+    font-size: 1.25rem;
+    margin-bottom: 0.5rem;
+    color: #333;
+    font-weight: 600;
+}
+
+.feature-content p {
+    color: #6c757d;
+    margin-bottom: 0;
+}
+
+/* Section headings */
+.section-heading {
+    display: flex;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    color: white;
+}
+
+.section-heading i {
+    margin-right: 0.75rem;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+/* Upload area */
+.upload-area {
+    border: 2px dashed #0d6efd;
+    border-radius: 10px;
+    padding: 2rem;
+    text-align: center;
+    background-color: rgba(13, 110, 253, 0.05);
+    transition: all 0.3s ease;
+}
+
+.upload-area:hover {
+    background-color: rgba(13, 110, 253, 0.1);
+}
+
+/* Resume text */
+.resume-text {
+    white-space: pre-wrap;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 0.9rem;
+    background-color: #f8f9fa;
+    padding: 15px;
+    border-radius: 5px;
+    max-height: 500px;
+    overflow-y: auto;
+}
+
+/* Skills container */
+.skills-container {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.badge {
+    font-size: 0.9rem;
+}
+
+/* Main content padding */
+main {
+    min-height: calc(100vh - 200px);
+}

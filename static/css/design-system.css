@@ -1,0 +1,136 @@
+:root {
+  /* Base colors - Light mode */
+  --light-bg: #f8f9fa;
+  --light-surface: #ffffff;
+  --light-text-primary: #212529;
+  --light-text-secondary: #6c757d;
+  
+  /* Base colors - Dark mode */
+  --dark-bg: #121212;
+  --dark-surface: #1e1e1e;
+  --dark-text-primary: #f8f9fa;
+  --dark-text-secondary: #adb5bd;
+  
+  /* Accent colors */
+  --accent-purple: #6a3093;
+  --accent-blue: #36d1dc;
+  --accent-green: #4ecca3;
+  --accent-orange: #ff8c42;
+  --accent-pink: #ff6b6b;
+  
+  /* Current theme variables */
+  --primary-color: var(--accent-purple);
+  --secondary-color: var(--accent-blue);
+  --success-color: var(--accent-green);
+  --warning-color: #ffb142;
+  --danger-color: #ff5252;
+  
+  /* Gradients */
+  --primary-gradient: linear-gradient(135deg, var(--accent-purple) 0%, #a044ff 100%);
+  --secondary-gradient: linear-gradient(135deg, var(--accent-blue) 0%, #5b86e5 100%);
+  
+  /* Theme variables - will be switched by JS */
+  --bg: var(--light-bg);
+  --surface: var(--light-surface);
+  --text-primary: var(--light-text-primary);
+  --text-secondary: var(--light-text-secondary);
+  
+  /* Spacing system */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2rem;
+  --space-xxl: 3rem;
+  
+  /* Border radius */
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.5rem;
+  --radius-circle: 50%;
+  
+  /* Shadows */
+  --shadow-sm: 0 2px 4px rgba(0,0,0,0.05);
+  --shadow-md: 0 4px 8px rgba(0,0,0,0.1);
+  --shadow-lg: 0 8px 16px rgba(0,0,0,0.15);
+  --shadow-xl: 0 12px 24px rgba(0,0,0,0.2);
+}
+
+/* Dark mode class to be toggled by JS */
+.dark-mode {
+  --bg: var(--dark-bg);
+  --surface: var(--dark-surface);
+  --text-primary: var(--dark-text-primary);
+  --text-secondary: var(--dark-text-secondary);
+}
+
+/* Typography */
+body {
+  font-family: 'Inter var', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--text-primary);
+  background-color: var(--bg);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Heading styles */
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 600;
+  line-height: 1.2;
+  margin-bottom: var(--space-md);
+}
+
+/* Card component */
+.card {
+  background-color: var(--surface);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  overflow: hidden;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-lg);
+}
+
+/* Button styles */
+.btn {
+  border-radius: var(--radius-md);
+  padding: 0.75rem 1.5rem;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.btn-primary {
+  background: var(--primary-gradient);
+  border: none;
+  color: white;
+}
+
+.btn-secondary {
+  background: var(--secondary-gradient);
+  border: none;
+  color: white;
+}
+
+/* Animation utilities */
+.fade-in {
+  animation: fadeIn 0.5s ease forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.slide-up {
+  animation: slideUp 0.5s ease forwards;
+}
+
+@keyframes slideUp {
+  from { transform: translateY(20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
